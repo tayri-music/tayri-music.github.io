@@ -250,3 +250,9 @@ main{padding-top:var(--bar)}
 .story .sign{font:400 32px/1 var(--head);color:var(--white);margin-top:36px}
 .mcover h1{font-size:clamp(52px,7vw,104px)}
 .story p.quote{font:400 clamp(26px,3vw,38px)/1.12 var(--head);color:var(--coral);margin:44px 0}
+/* Footer: all text white, except the Booking & management heading */
+.foot,.foot p,.foot small,.foot .sub,.foot .contact a,.foot .socials a{color:var(--white)}
+.foot .socials a{border-color:rgba(255,255,255,.4)}
+.foot .socials a:hover{color:var(--ink)}
+.foot .contact .sub:first-child{color:var(--coral)}
+.foot .contact a:hover{text-decoration:underline}
