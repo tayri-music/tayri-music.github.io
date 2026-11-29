@@ -254,5 +254,5 @@ main{padding-top:var(--bar)}
 .foot,.foot p,.foot small,.foot .sub,.foot .contact a,.foot .socials a{color:var(--white)}
 .foot .socials a{border-color:rgba(255,255,255,.4)}
 .foot .socials a:hover{color:var(--ink)}
-.foot .contact .sub:first-child{color:var(--coral)}
+.foot .contact .sub{color:var(--coral)}
 .foot .contact a:hover{text-decoration:underline}
