@@ -1,0 +1,114 @@
+/* TAYRI — site behaviour */
+{
+  const root = document.documentElement;
+
+  /* Local preview: folder links like "music/" don't open index.html when the
+     site is opened from disk, so append it there. On the live site nothing changes. */
+  const live = /(^|\.)tayri-music\.com$|\.github\.io$/.test(location.hostname);
+  if (!live) {
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!/^(https?:|mailto:|tel:|#)/.test(h) && h.endsWith('/')) a.setAttribute('href', h + 'index.html');
+    });
+  }
+
+  /* Hamburger menu */
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
+  const setMenu = open => {
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', !open);
+    if (open) menu.querySelector('a').focus();
+  };
+  if (burger && menu) {
+    burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
+  }
+
+  /* Cork board layout: the original pins are split into columns top-to-bottom, exactly
+     like the first version of the board; photos marked data-later are then added
+     underneath, each to the shortest column. */
+  const pins = document.querySelector('.pins');
+  if (pins) {
+    const items = [...pins.children];
+    const base = items.filter(i => !i.hasAttribute('data-later'));
+    const later = items.filter(i => i.hasAttribute('data-later'));
+    let cols = 0;
+    const lay = () => {
+      const w = pins.clientWidth;
+      const n = w < 560 ? 1 : w < 860 ? 2 : w < 1180 ? 3 : 4;
+      if (n === cols) return;
+      cols = n;
+      pins.classList.add('masonry');
+      pins.innerHTML = '';
+      const cs = Array.from({ length: n }, () => { const c = document.createElement('div'); c.className = 'col'; pins.appendChild(c); return c; });
+      /* desktop: keep each original pin in its original column */
+      if (n === 4 && base.every(it => it.dataset.c4)) {
+        base.forEach(it => cs[+it.dataset.c4].appendChild(it));
+        later.forEach(it => cs.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(it));
+        return;
+      }
+      /* measure every base pin at column width */
+      base.forEach(it => cs[0].appendChild(it));
+      const gap = parseFloat(getComputedStyle(base[0] || pins).marginBottom) || 0;
+      const hs = base.map(it => it.offsetHeight + gap);
+      /* smallest column height that fits all base pins in n top-to-bottom runs */
+      const fits = H => { let c = 1, s = 0; for (const h of hs) { if (s + h > H && s > 0) { c++; s = 0; } s += h; } return c <= n; };
+      let lo = Math.max(...hs, 0), hi = hs.reduce((a, b) => a + b, 0);
+      while (hi - lo > 1) { const m = (lo + hi) / 2; fits(m) ? hi = m : lo = m; }
+      let c = 0, s = 0;
+      base.forEach((it, i) => { if (s + hs[i] > hi && s > 0 && c < n - 1) { c++; s = 0; } s += hs[i]; cs[c].appendChild(it); });
+      later.forEach(it => cs.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(it));
+    };
+    lay();
+    const pinsRO = new ResizeObserver(lay);
+    pinsRO.observe(pins);
+  }
+
+  /* Cork board lightbox */
+  const box = document.getElementById('lightbox');
+  if (box) {
+    const img = box.querySelector('img');
+    document.querySelectorAll('.photo').forEach(p => p.addEventListener('click', () => {
+      const i = p.querySelector('img');
+      img.src = i.currentSrc || i.src; img.alt = i.alt;
+      box.showModal();
+    }));
+    box.addEventListener('click', e => { if (e.target === box || e.target.closest('button')) box.close(); });
+  }
+
+  /* Share button (fanlinks) */
+  document.querySelectorAll('.share').forEach(b => b.addEventListener('click', async () => {
+    const url = b.dataset.url || location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url });
+      else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; setTimeout(() => b.textContent = 'Share', 1800); }
+    } catch (e) {}
+  }));
+
+  /* Shows — rendered from assets/js/shows.js */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const all = (window.TAYRI_SHOWS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const upcoming = all.filter(s => new Date(s.date + 'T00:00:00') >= today);
+  const past = all.filter(s => new Date(s.date + 'T00:00:00') < today).reverse();
+  const row = s => {
+    const d = new Date(s.date + 'T00:00:00');
+    const mon = d.toLocaleString('en', { month: 'short' }), yr = d.getFullYear();
+    const btn = s.tickets ? `<a class="btn" href="${esc(s.tickets)}" target="_blank" rel="noopener">Tickets</a>` : (s.soldout ? `<span class="btn ghost" aria-disabled="true">Sold out</span>` : '');
+    return `<li class="show"><div class="d">${d.getDate()}<small>${mon} ${yr}</small></div><div><h3>${esc(s.city)}${s.country ? ', ' + esc(s.country) : ''}</h3><p>${esc(s.venue)}${s.event ? ' · ' + esc(s.event) : ''}</p></div>${btn}</li>`;
+  };
+  const up = document.getElementById('shows-upcoming');
+  if (up) {
+    if (upcoming.length) up.innerHTML = `<ul class="shows">${upcoming.map(row).join('')}</ul>`;
+    const pe = document.getElementById('shows-past');
+    if (pe && past.length) { pe.hidden = false; pe.querySelector('div').innerHTML = `<ul class="shows">${past.map(row).join('')}</ul>`; }
+  }
+  const next = document.getElementById('next-show');
+  if (next && upcoming.length) {
+    const s = upcoming[0], d = new Date(s.date + 'T00:00:00');
+    next.innerHTML = `<p class="tag">Next show</p><h3>${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} · ${esc(s.city)}</h3><p>${esc(s.venue)}</p>`;
+  }
+}
