@@ -226,12 +226,12 @@ main{padding-top:var(--bar)}
 .shots figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
 .shots img{width:100%}
 /* Music page cover: latest release */
-.cover{position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) 0 clamp(48px,7vw,90px)}
+.mcover{position:relative;overflow:hidden;padding:clamp(56px,8vw,110px) 0 clamp(48px,7vw,90px)}
 .cover-ghost{position:absolute;left:-1vw;top:50%;transform:translateY(-50%);font:400 clamp(120px,22vw,340px)/.85 var(--head);color:transparent;-webkit-text-stroke:1.5px rgba(228,206,184,.16);white-space:nowrap;pointer-events:none;user-select:none}
 .cover-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .cover-tag{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--sand);margin:0 0 18px}
 .cover-tag span{background:var(--coral);color:var(--ink);font:400 15px/1 var(--head);letter-spacing:.04em;padding:8px 12px;border-radius:4px}
-.cover h1{font-size:clamp(56px,9vw,128px);margin:0 0 12px}
+.mcover h1{font-size:clamp(56px,9vw,128px);margin:0 0 12px}
 .cover-by{font-weight:800;font-size:clamp(16px,1.6vw,19px);color:var(--coral);margin:0 0 30px}
 .cover-art{display:block;border-radius:6px;overflow:hidden;box-shadow:0 40px 70px -24px rgba(0,0,0,.75);transform:rotate(2deg);transition:transform .35s}
 .cover-art:hover{transform:rotate(0) scale(1.02)}
@@ -248,5 +248,5 @@ main{padding-top:var(--bar)}
 .story p:first-of-type::first-letter{float:left;font:400 4.4em/.8 var(--head);color:var(--coral);margin:8px 12px 0 0}
 .story .quote{max-width:none;margin:40px 0}
 .story .sign{font:400 32px/1 var(--head);color:var(--white);margin-top:36px}
-.cover h1{font-size:clamp(52px,7vw,104px)}
+.mcover h1{font-size:clamp(52px,7vw,104px)}
 .story p.quote{font:400 clamp(26px,3vw,38px)/1.12 var(--head);color:var(--coral);margin:44px 0}
