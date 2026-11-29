@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="translate(64 0) scale(-1 1)"><g transform="translate(-3.5 -6) scale(1.14)" stroke-linejoin="round">
+    <!-- outline (keeps the white cap visible on light tabs) -->
+    <g fill="none" stroke="#383333" stroke-width="3.2">
+      <path d="M15 41 C15 25 23 15 35 15 C47 15 56 24 57 41 L57 43 L33 43 C28 45 20 47.6 12 48.5 C7 49 4 48 4 46 C5 43 10 41 15 41 Z"/>
+    </g>
+    <path d="M34 15 C47 15 56 24 57 41 L34 41 Z" fill="#E6E2DD"/>
+    <path d="M40 18 V41 M46 21 V41 M52 27 V41 M36 24 H55 M35 31 H57 M35 37 H57" stroke="#CFC9C2" stroke-width="1.2"/>
+    <path d="M15 41 C15 25 23 15 35 15 C38 15 40 17 40 20 L40 41 Z" fill="#FFFFFF"/>
+    <path d="M35 15 C39 22 40 30 40 41" stroke="#E2DDD7" stroke-width="1.4" fill="none"/>
+    <ellipse cx="35.5" cy="15.2" rx="3" ry="1.6" fill="#FFFFFF" stroke="#383333" stroke-width="1.2"/>
+    <path d="M15 40 H57 V43 H15 Z" fill="#F1EDE8"/>
+    <path d="M17 41 C10 41 5 43 4 46 C4 48 7 49 12 48.5 C20 47.6 28 45 33 42 Z" fill="#FFFFFF"/>
+    <path d="M5 46.5 C10 47.6 20 46.6 30 43.4" stroke="#DDD7D0" stroke-width="1.2" fill="none"/>
+  </g>
+</g>
+</svg>
