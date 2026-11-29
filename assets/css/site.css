@@ -256,3 +256,6 @@ main{padding-top:var(--bar)}
 .foot .socials a:hover{color:var(--ink)}
 .foot .contact .sub{color:var(--coral)}
 .foot .contact a:hover{text-decoration:underline}
+/* Fanlinks: Play buttons white, coral on hover (Buy buttons unchanged) */
+.plat .go:not(.buy){background:var(--white);color:var(--ink)}
+.plat a:hover .go:not(.buy){background:var(--coral);color:var(--ink)}
