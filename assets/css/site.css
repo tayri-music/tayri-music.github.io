@@ -259,3 +259,25 @@ main{padding-top:var(--bar)}
 /* Fanlinks: Play buttons white, coral on hover (Buy buttons unchanged) */
 .plat .go:not(.buy){background:var(--white);color:var(--ink)}
 .plat a:hover .go:not(.buy){background:var(--coral);color:var(--ink)}
+/* Home board: jungle leaves and branches around the edges */
+.board{overflow:hidden}
+.jl,.js{position:absolute;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none;z-index:7;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.jl{width:min(34vw,500px)}
+.js{width:min(22vw,320px)}
+.jl.tl{top:-190px;left:-230px;background-image:url("../brand/jungle-tl.svg")}
+.jl.tr{top:-130px;right:-150px;background-image:url("../brand/jungle-tr.svg")}
+.jl.bl{bottom:-130px;left:-150px;background-image:url("../brand/jungle-bl.svg")}
+.jl.br{bottom:-120px;right:-150px;background-image:url("../brand/jungle-br.svg")}
+.js.l{top:40%;left:-120px;background-image:url("../brand/jungle-tl.svg");transform:rotate(-60deg)}
+.js.r{top:60%;right:-120px;background-image:url("../brand/jungle-tr.svg");transform:rotate(70deg)}
+.js.l2{top:75%;left:-110px;background-image:url("../brand/jungle-bl.svg");transform:rotate(-20deg)}
+.js.r2{top:22%;right:-110px;background-image:url("../brand/jungle-br.svg");transform:rotate(30deg)}
+@media(max-width:600px){.js{display:none}.jl{width:52vw}}
+/* Phones: keep the jungle leaves visible at the edges */
+@media(max-width:600px){
+  .jl{width:58vw}
+  .jl.tl{top:-14vw;left:-18vw}.jl.tr{top:-12vw;right:-18vw}
+  .jl.bl{bottom:-12vw;left:-16vw}.jl.br{bottom:-12vw;right:-16vw}
+  .js{display:block;width:42vw}
+  .js.l{left:-17vw}.js.r{right:-17vw}.js.l2{left:-16vw}.js.r2{right:-16vw}
+}
