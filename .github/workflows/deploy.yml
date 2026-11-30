@@ -1,0 +1,60 @@
+# Deploys tayri-music.com to GitHub Pages on every push.
+# Before deploying, it screenshots the home page and saves it as the
+# WhatsApp / Facebook / LinkedIn share image, so the preview always matches the site.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Screenshot the home page for the share image
+        run: |
+          python -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          python .github/scripts/og_shot.py
+
+      - name: Point pages at the fresh share image
+        run: |
+          V=${GITHUB_SHA::7}
+          grep -rl --include=*.html "og-home.jpg" . | xargs sed -i "s#og-home.jpg\"#og-home.jpg?v=$V\"#g"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
