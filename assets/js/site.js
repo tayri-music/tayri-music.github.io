@@ -166,3 +166,16 @@
     setTimeout(()=>ro.observe(b),300);
   }
 }
+
+/* Analytics: which platform people click on each fanlink, plus social links */
+{
+  const send=(name,params)=>{try{if(window.gtag)gtag('event',name,params)}catch(e){}};
+  const track=(document.querySelector('.fancard h1')||{}).textContent||'';
+  document.querySelectorAll('.plat a').forEach(a=>a.addEventListener('click',()=>{
+    const platform=(a.querySelector('.nm')||a).textContent.trim();
+    const action=(a.querySelector('.go')||{}).textContent||'';
+    send('platform_click',{track,platform,action:action.trim().toLowerCase()});
+  }));
+  document.querySelectorAll('.socials a').forEach(a=>a.addEventListener('click',()=>send('social_click',{platform:a.textContent.trim()})));
+  document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',()=>send('share',{track})));
+}
