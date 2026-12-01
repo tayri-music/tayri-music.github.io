@@ -293,7 +293,7 @@ main{padding-top:var(--bar)}
 @keyframes leafIn{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
 .anim .pin{opacity:0}
-.anim.go .pin{animation:pinDrop .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 150ms)}
+.anim.go .pin{opacity:1;animation:pinDrop .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 70ms + 150ms)}
 .anim.go .pin::before{animation:pinHead .9s ease-out both;animation-delay:calc(var(--i,0) * 70ms + 150ms)}
 .anim.go .pin.tape::before{animation-name:tapeIn}
 
