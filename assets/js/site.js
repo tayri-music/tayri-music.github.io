@@ -137,3 +137,32 @@
       ps.sort((a,c)=>(a[1].top-c[1].top)||(a[1].left-c[1].left));ps.forEach(([p],i)=>p.style.setProperty('--i',i));
       setTimeout(()=>b.classList.add('go'),50);});}
 }
+
+/* More jungle: scatter extra leaves down both edges of the board */
+{
+  const b=document.querySelector('.board');
+  if(b){
+    const svgs=['tl','tr','bl','br'];
+    const base=(document.querySelector('link[href$="site.css"]').getAttribute('href')||'').replace('css/site.css','brand/');
+    const grow=()=>{
+      b.querySelectorAll('.jv').forEach(n=>n.remove());
+      const W=b.clientWidth,H=b.clientHeight,mob=W<600;
+      const step=mob?230:260, size=mob?[44,60]:[18,27]; // size in vw
+      let k=0;
+      for(let y=mob?260:200;y<H-160;y+=step*(0.8+Math.random()*0.5)){
+        for(const side of ['l','r']){
+          const n=document.createElement('div');n.className='jv';n.setAttribute('aria-hidden','true');
+          const s=size[0]+Math.random()*(size[1]-size[0]);
+          const svg=svgs[(k++)%4];
+          const rot=(side==='l'?-1:1)*(20+Math.random()*70);
+          n.style.cssText=`width:${s}vw;top:${y+(side==='r'?step*0.45:0)}px;${side==='l'?'left':'right'}:-${s*(mob?0.36:0.36)}vw;`+
+            `background-image:url(${base}jungle-${svg}.svg);transform:rotate(${rot}deg);transform-origin:${side==='l'?'0':'100%'} 50%;`+
+            `--wd:${(9+Math.random()*5).toFixed(1)}s;--dl:-${(Math.random()*10).toFixed(1)}s`;
+          b.appendChild(n);
+        }
+      }
+    };
+    let w=0;const ro=new ResizeObserver(()=>{if(Math.abs(b.clientWidth-w)>40){w=b.clientWidth;grow()}});
+    setTimeout(()=>ro.observe(b),300);
+  }
+}

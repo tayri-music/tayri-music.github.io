@@ -344,3 +344,7 @@ main{padding-top:var(--bar)}
 @media(prefers-reduced-motion:reduce){.board.go .jl,.board.go .js,.mcover *,.menu-open .menu *{animation:none!important}.reveal{opacity:1;transform:none}}
 
 @media(prefers-reduced-motion:reduce){.anim .pin{opacity:1}.anim.go .pin,.anim.go .pin::before{animation:none}}
+/* More jungle: extra leaves along both sides, added by script according to board height */
+.jv{position:absolute;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none;z-index:7;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));opacity:0}
+.board.go .jv{animation:leafIn 1.2s ease-out forwards,wind var(--wd,11s) ease-in-out var(--dl,0s) infinite}
+@media(prefers-reduced-motion:reduce){.jv{opacity:1}.board.go .jv{animation:none;opacity:1}}
