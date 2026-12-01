@@ -14,7 +14,7 @@ async def main():
         page = await browser.new_page(viewport={"width": 1600, "height": 840}, device_scale_factor=0.75)
         await page.goto(URL, wait_until="networkidle")
         await page.add_style_tag(content=".bar{display:none!important}main{padding-top:0!important}")
-        await page.wait_for_timeout(1500)
+        await page.wait_for_timeout(4000)  # let the board entrance animation finish
         await page.screenshot(path=OUT, type="jpeg", quality=85)  # 1200x630
         await browser.close()
 

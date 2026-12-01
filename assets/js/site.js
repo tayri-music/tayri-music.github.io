@@ -112,3 +112,28 @@
     next.innerHTML = `<p class="tag">Next show</p><h3>${d.getDate()} ${d.toLocaleString('en', { month: 'short' })} · ${esc(s.city)}</h3><p>${esc(s.venue)}</p>`;
   }
 }
+
+/* Motion: menu image swap + scroll reveal */
+{
+  const imgs=[...document.querySelectorAll('.mimg img')];
+  document.querySelectorAll('.menu nav>a').forEach((a,k)=>{
+    a.style.setProperty('--k',k);
+    const show=()=>imgs.forEach(i=>i.classList.toggle('on',i.dataset.for===a.dataset.img));
+    a.addEventListener('mouseenter',show);a.addEventListener('focus',show);
+  });
+  const cards=document.querySelectorAll('.cards .card');
+  if(cards.length){
+    cards.forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=(i%4)*90+'ms'});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+    cards.forEach(c=>io.observe(c));
+  }
+}
+
+/* Motion: board entrance (home page) */
+{
+  const b=document.querySelector('.board');
+  if(b){b.classList.add('anim');
+    requestAnimationFrame(()=>{const ps=[...b.querySelectorAll('.pin')].map(p=>[p,p.getBoundingClientRect()]);
+      ps.sort((a,c)=>(a[1].top-c[1].top)||(a[1].left-c[1].left));ps.forEach(([p],i)=>p.style.setProperty('--i',i));
+      setTimeout(()=>b.classList.add('go'),50);});}
+}
