@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7KKYKCMRBD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7KKYKCMRBD');</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your download | TAYRI</title>
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/site.css"><meta name="robots" content="noindex, nofollow">
+</head>
+<body><main style="padding:0"><section class="hero" style="min-height:100vh;display:grid;align-items:center;text-align:center"><div class="wrap">
+<img src="/assets/brand/tayri-logo-white.png" alt="TAYRI" style="width:200px;margin:0 auto 36px">
+<h1 id="t" style="max-width:none">Getting your track…</h1>
+<p class="lead" id="m" style="margin:0 auto">Your download will open in a second.</p>
+<p id="f" hidden style="margin:24px auto 0"><a class="btn" id="fb" href="/music/peliroja/">Back to TAYRI</a></p>
+</div></section></main>
+<script>
+{
+  const EXEC='https://script.google.com/macros/s/AKfycbzJiqDpQehNALklNY42hzE53JI5-0B7lHWP4FbE5uNJhRLuBfKG3qwUqnt7TsIfwVn9Gw/exec';
+  const d=new URLSearchParams(location.search).get('d')||'';
+  const fail=()=>{document.getElementById('t').textContent='Hmm, that link didn\'t work';document.getElementById('m').textContent='Please open the link from your email again, or reply to that email and we\'ll send it over.';document.getElementById('f').hidden=false;};
+  let done=false;
+  window.tayriGo=r=>{done=true;
+    if(r&&r.url){try{gtag('event','file_download',{track:'Peliroja',link_url:r.url})}catch(_){}
+      setTimeout(()=>location.replace(r.url),400);}
+    else fail();};
+  if(!/^[A-Za-z0-9]{6,40}$/.test(d))fail();
+  else{const s=document.createElement('script');s.src=EXEC+'?d='+encodeURIComponent(d)+'&cb=tayriGo';s.onerror=fail;document.body.appendChild(s);
+    setTimeout(()=>{if(!done)fail()},12000);}
+}
+</script>
+</body></html>
