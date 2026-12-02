@@ -363,3 +363,9 @@ main{padding-top:var(--bar)}
 .gate input::placeholder{color:rgba(228,206,184,.45)}
 .gate .spam{padding:12px 14px;border-radius:10px;background:rgba(255,207,0,.1);border-left:4px solid var(--sun);font-size:15px}
 .gate .spam strong{color:var(--white)}
+/* Cookie consent bar */
+.cookies{position:fixed;left:50%;bottom:18px;z-index:150;width:min(calc(100% - 28px),640px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:#221f1f;color:var(--white);border:1px solid rgba(228,206,184,.18);border-radius:18px;padding:16px 18px;box-shadow:0 24px 50px -12px rgba(0,0,0,.7);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cookies.in{transform:translate(-50%,0)}
+.cookies p{margin:0;font-size:15px;font-weight:600;color:var(--white);flex:1 1 260px}
+.cookies .cbtns{display:flex;gap:10px}
+.cookies .btn{min-height:42px;padding:10px 20px;font-size:15px}

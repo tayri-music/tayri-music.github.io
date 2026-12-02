@@ -179,3 +179,32 @@
   document.querySelectorAll('.socials a').forEach(a=>a.addEventListener('click',()=>send('social_click',{platform:a.textContent.trim()})));
   document.querySelectorAll('.share').forEach(b=>b.addEventListener('click',()=>send('share',{track})));
 }
+
+/* Meta Pixel, loaded only after the visitor accepts cookies */
+{
+  const PIXEL='728865751415287', KEY='tayri-consent';
+  const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+  const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+  const loadPixel=()=>{
+    if(window.fbq)return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',PIXEL);fbq('track','PageView');
+    const t=document.querySelector('.fancard h1');
+    if(t&&!document.getElementById('gate'))fbq('track','ViewContent',{content_name:t.textContent.trim(),content_type:'track'});
+  };
+  /* platform clicks on fanlinks -> Meta (for ad optimisation) */
+  document.querySelectorAll('.plat a').forEach(a=>a.addEventListener('click',()=>{
+    try{if(window.fbq)fbq('trackCustom','PlatformClick',{track:((document.querySelector('.fancard h1')||{}).textContent||'').trim(),platform:((a.querySelector('.nm')||a).textContent||'').trim()})}catch(e){}
+  }));
+  const c=get();
+  if(c==='yes')loadPixel();
+  else if(c!=='no'){
+    const bar=document.createElement('div');bar.className='cookies';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookies');
+    bar.innerHTML='<p>We use cookies to measure our campaigns and make the site better.</p><div class="cbtns"><button type="button" class="btn" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>';
+    document.body.appendChild(bar);
+    requestAnimationFrame(()=>bar.classList.add('in'));
+    bar.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;set(b.dataset.c);if(b.dataset.c==='yes')loadPixel();bar.classList.remove('in');setTimeout(()=>bar.remove(),400)});
+  }
+}
