@@ -38,10 +38,12 @@ jobs:
           sleep 2
           python .github/scripts/og_shot.py
 
-      - name: Point pages at the fresh share image
+      - name: Point pages at fresh share image, CSS and JS
         run: |
           V=${GITHUB_SHA::7}
           grep -rl --include=*.html "og-home.jpg" . | xargs sed -i "s#og-home.jpg\"#og-home.jpg?v=$V\"#g"
+          # cache-bust CSS and JS so visitors always get the latest styles after a deploy
+          grep -rl --include=*.html "site.css\|site.js\|shows.js" . | xargs sed -i -E "s#(assets/(css/site\.css|js/site\.js|js/shows\.js))\"#\1?v=$V\"#g"
 
       - uses: actions/configure-pages@v5
 
