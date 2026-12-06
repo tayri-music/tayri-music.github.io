@@ -17,8 +17,9 @@
 <script>
 {
   const EXEC='https://script.google.com/macros/s/AKfycbzJiqDpQehNALklNY42hzE53JI5-0B7lHWP4FbE5uNJhRLuBfKG3qwUqnt7TsIfwVn9Gw/exec';
-  const d=new URLSearchParams(location.search).get('d')||'';
-  const fail=()=>{document.getElementById('t').textContent='Hmm, that link didn\'t work';document.getElementById('m').textContent='Please open the link from your email again, or reply to that email and we\'ll send it over.';document.getElementById('f').hidden=false;};
+  const q=new URLSearchParams(location.search),d=q.get('d')||'',ES=q.get('l')==='es';
+  if(ES){document.documentElement.lang='es';document.getElementById('t').textContent='Preparando tu track…';document.getElementById('m').textContent='Tu descarga se abrirá en un segundo.';document.getElementById('fb').textContent='Volver a TAYRI';}
+  const fail=()=>{document.getElementById('t').textContent=ES?'Ups, ese link no funcionó':'Hmm, that link didn\'t work';document.getElementById('m').textContent=ES?'Abre otra vez el link desde tu email, o responde a ese email y te lo enviamos.':'Please open the link from your email again, or reply to that email and we\'ll send it over.';document.getElementById('f').hidden=false;};
   let done=false;
   window.tayriGo=r=>{done=true;
     if(r&&r.url){try{gtag('event','file_download',{track:'Peliroja',link_url:r.url})}catch(_){}

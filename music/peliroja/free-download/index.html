@@ -48,6 +48,25 @@
 .gate .spam{padding:12px 14px;border-radius:10px;background:rgba(255,207,0,.1);border-left:4px solid var(--sun);font-size:15px}
 .gate .spam strong{color:var(--white)}
 </style>
+<style>
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:0 0 18px;background:rgba(255,255,255,.06);border:2px solid rgba(228,206,184,.18);border-radius:999px}
+.lang button{min-height:52px;border:0;border-radius:999px;background:transparent;color:var(--sand);font:900 18px/1 var(--body);letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,color .2s}
+.lang button .fl{font-size:22px}
+.lang button[aria-pressed=true]{background:var(--coral);color:var(--ink)}
+.lang button:not([aria-pressed=true]):hover{color:var(--white);background:rgba(255,255,255,.08)}
+.gate label [data-es]{color:var(--white);opacity:1;font-weight:800}
+.gate .chk [data-es]{color:var(--sand);font-weight:600}
+.gate .spambox{margin:20px 0 6px;padding:22px 20px 18px;border-radius:18px;background:var(--sun);color:var(--ink);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.gate .spambox .sb-ico{font-size:40px;line-height:1;margin-bottom:8px}
+.gate .spambox h3{color:var(--ink);font-size:clamp(24px,6vw,30px);margin:0 0 12px}
+.gate .spambox ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.gate .spambox li{font-size:17px;line-height:1.45;font-weight:700;color:var(--ink)}
+.gate .spambox li::marker{font-weight:900}
+.gate .spambox strong{color:var(--ink);font-weight:900}
+.gate .spambox [data-es]{color:var(--ink);opacity:1}
+.gate .hint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--sand)}
+.gate .done [data-es]{opacity:1;font-weight:inherit;color:inherit}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,33 +79,46 @@
 <section class="fan">
   <div class="fan-bg has-art" style="background-image:url(../cover.webp)" aria-hidden="true"></div>
   <article class="fancard gate">
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-l="es" aria-pressed="true"><span class="fl">🇪🇸</span> Español</button>
+      <button type="button" data-l="en" aria-pressed="false"><span class="fl">🇺🇸</span> English</button>
+    </div>
     <div class="fan-art"><img src="../cover.webp" alt="TAYRI &amp; Paula Olarte - Peliroja cover art" width="1000" height="1000"></div>
-    <p class="sub" style="margin:20px 0 0">Exclusive free DJ download</p>
+    <p class="sub" style="margin:20px 0 0"><span data-es="Descarga gratis exclusiva para DJs" data-en="Exclusive free DJ download">Descarga gratis exclusiva para DJs</span></p>
     <h1 style="margin-top:4px">Peliroja</h1>
     <p class="by">TAYRI &amp; Paula Olarte · Soave Dusk</p>
-    <p class="excl"><strong>Extra Extended Mix by TAYRI.</strong> A version you won't find anywhere else, not on Beatport, not on streaming. Only by email, only for DJs.</p>
+    <p class="excl"><span data-es="<strong>Extra Extended Mix by TAYRI.</strong> Una versión que no encontrarás en ningún otro lugar: ni en Beatport, ni en streaming. Solo por email, solo para DJs." data-en="<strong>Extra Extended Mix by TAYRI.</strong> A version you won't find anywhere else, not on Beatport, not on streaming. Only by email, only for DJs."><strong>Extra Extended Mix by TAYRI.</strong> Una versión que no encontrarás en ningún otro lugar: ni en Beatport, ni en streaming. Solo por email, solo para DJs.</span></p>
 
     <form id="gate" novalidate>
-      <label for="g-name">Name / DJ name</label>
+      <label for="g-name"><span data-es="Nombre / Nombre de DJ" data-en="Name / DJ name">Nombre / Nombre de DJ</span></label>
       <input id="g-name" name="name" type="text" autocomplete="name" required>
       <label for="g-email">Email</label>
       <input id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required>
-      <label for="g-city">City</label>
-      <input id="g-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Tel Aviv, Berlin, Bogotá" required>
+      <label for="g-city"><span data-es="Ciudad" data-en="City">Ciudad</span></label>
+      <input id="g-city" name="city" type="text" autocomplete="address-level2" placeholder="ej. Bogotá, Madrid, Tel Aviv" data-ph-es="ej. Bogotá, Madrid, Tel Aviv" data-ph-en="e.g. Tel Aviv, Berlin, Bogotá" required>
       <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="chk"><input id="g-ok" name="consent" type="checkbox" required> <span>Send me the download and future TAYRI &amp; The Tribal Clique releases by email. Unsubscribe anytime.</span></label>
+      <label class="chk"><input id="g-ok" name="consent" type="checkbox" required> <span data-es="Envíame la descarga y los próximos lanzamientos de TAYRI y The Tribal Clique por email. Puedes darte de baja cuando quieras." data-en="Send me the download and future TAYRI &amp; The Tribal Clique releases by email. Unsubscribe anytime.">Envíame la descarga y los próximos lanzamientos de TAYRI y The Tribal Clique por email. Puedes darte de baja cuando quieras.</span></label>
       <p class="err" id="g-err" role="alert" hidden></p>
-      <button class="btn" type="submit" id="g-btn">Get the track</button>
+      <p class="hint"><span data-es="📩 El email llega en un minuto. Si no lo ves, revisa Spam." data-en="📩 The email arrives within a minute. Not there? Check Spam.">📩 El email llega en un minuto. Si no lo ves, revisa Spam.</span></p>
+      <button class="btn" type="submit" id="g-btn">Consigue el track</button>
     </form>
 
     <div class="done" id="g-done" hidden>
-      <h2>Check your inbox 🔥</h2>
-      <p>The download link is on its way from <strong>TAYRI</strong>.</p>
-      <p class="spam"><strong>Not in your inbox?</strong> Check your Spam or Promotions folder, and mark the email as <strong>"Not spam"</strong> so you don't miss the next exclusive release.</p>
-      <p class="sub" style="margin-top:22px">While you wait</p>
-      <div class="btns"><a class="btn ghost" href="https://open.spotify.com/artist/0uoOQGX0vj7U6l3KCQqyJn" target="_blank" rel="noopener">Follow on Spotify</a><a class="btn ghost" href="https://www.instagram.com/tayri_/" target="_blank" rel="noopener">Follow on Instagram</a></div>
+      <h2><span data-es="Revisa tu email 🔥" data-en="Check your inbox 🔥">Revisa tu email 🔥</span></h2>
+      <p><span data-es="El link de descarga va en camino de parte de <strong>TAYRI</strong>." data-en="The download link is on its way from <strong>TAYRI</strong>.">El link de descarga va en camino de parte de <strong>TAYRI</strong>.</span></p>
+      <div class="spambox">
+        <div class="sb-ico" aria-hidden="true">📩</div>
+        <h3><span data-es="¿No ves el email?" data-en="Don&#39;t see the email?">¿No ves el email?</span></h3>
+        <ol>
+          <li><span data-es="Abre tu carpeta de <strong>Spam</strong> o <strong>Promociones</strong>." data-en="Open your <strong>Spam</strong> or <strong>Promotions</strong> folder.">Abre tu carpeta de <strong>Spam</strong> o <strong>Promociones</strong>.</span></li>
+          <li><span data-es="Busca el email de <strong>TAYRI</strong>." data-en="Look for the email from <strong>TAYRI</strong>.">Busca el email de <strong>TAYRI</strong>.</span></li>
+          <li><span data-es="Márcalo como <strong>&quot;No es spam&quot;</strong> para recibir el próximo lanzamiento exclusivo." data-en="Mark it as <strong>&quot;Not spam&quot;</strong> so you get the next exclusive release.">Márcalo como <strong>&quot;No es spam&quot;</strong> para recibir el próximo lanzamiento exclusivo.</span></li>
+        </ol>
+      </div>
+      <p class="sub" style="margin-top:22px"><span data-es="Mientras esperas" data-en="While you wait">Mientras esperas</span></p>
+      <div class="btns"><a class="btn ghost" href="https://open.spotify.com/artist/0uoOQGX0vj7U6l3KCQqyJn" target="_blank" rel="noopener"><span data-es="Sigue en Spotify" data-en="Follow on Spotify">Sigue en Spotify</span></a><a class="btn ghost" href="https://www.instagram.com/tayri_/" target="_blank" rel="noopener"><span data-es="Sigue en Instagram" data-en="Follow on Instagram">Sigue en Instagram</span></a></div>
     </div>
-    <div class="fan-foot"><a href="../">Stream Peliroja →</a></div>
+    <div class="fan-foot"><a href="../"><span data-es="Escuchar Peliroja →" data-en="Stream Peliroja →">Escuchar Peliroja →</span></a></div>
   </article>
 </section>
 </main>
@@ -112,28 +144,43 @@
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 <script>
 {
-  /* Paste the Apps Script web app URL here */
   const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzJiqDpQehNALklNY42hzE53JI5-0B7lHWP4FbE5uNJhRLuBfKG3qwUqnt7TsIfwVn9Gw/exec';
   const TRACK='Peliroja';
-  const f=document.getElementById('gate'),err=document.getElementById('g-err'),btn=document.getElementById('g-btn');
-  const say=m=>{err.textContent=m;err.hidden=!m};
+  const M={
+    es:{btn:'Consigue el track',sending:'Enviando...',name:'Agrega tu nombre.',email:'Escribe un email válido.',city:'Agrega tu ciudad.',ok:'Marca la casilla para que podamos enviarte el track por email.',fail:'Algo salió mal. Inténtalo de nuevo.'},
+    en:{btn:'Get the track',sending:'Sending...',name:'Please add your name.',email:'Please enter a valid email.',city:'Please add your city.',ok:'Please tick the box so we can email you the track.',fail:'Something went wrong. Please try again.'}
+  };
+  let L=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+  if(L!=='en'&&L!=='es'){try{L=localStorage.getItem('tayri-lang')||'es'}catch(_){L='es'}}
+  const f=document.getElementById('gate'),err=document.getElementById('g-err'),btn=document.getElementById('g-btn'),city=document.getElementById('g-city');
+  const setLang=l=>{
+    L=l;document.documentElement.lang=l;
+    document.querySelectorAll('[data-es]').forEach(e=>e.innerHTML=e.dataset[l]);
+    city.placeholder=city.dataset['ph'+(l==='es'?'Es':'En')];
+    if(!btn.disabled)btn.textContent=M[l].btn;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+    err.hidden=true;
+    try{localStorage.setItem('tayri-lang',l)}catch(_){}
+  };
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  setLang(L);
+  const say=k=>{err.textContent=k?M[L][k]:'';err.hidden=!k};
   f.addEventListener('submit',async e=>{
     e.preventDefault();say('');
     const d=new FormData(f);
     if(d.get('website'))return;
-    const name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim();
-    if(!name)return say('Please add your name.');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return say('Please enter a valid email.');
-    const city=(d.get('city')||'').trim();
-    if(!city)return say('Please add your city.');
-    if(!document.getElementById('g-ok').checked)return say('Please tick the box so we can email you the track.');
-    btn.disabled=true;btn.textContent='Sending...';
+    const name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),cityV=(d.get('city')||'').trim();
+    if(!name)return say('name');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return say('email');
+    if(!cityV)return say('city');
+    if(!document.getElementById('g-ok').checked)return say('ok');
+    btn.disabled=true;btn.textContent=M[L].sending;
     try{
-      await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name,email,city,track:TRACK,consent:'yes',page:location.href})});
-      try{gtag('event','generate_lead',{track:TRACK})}catch(_){}
+      await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name,email,city:cityV,track:TRACK,consent:'yes',lang:L,page:location.href})});
+      try{gtag('event','generate_lead',{track:TRACK,language:L})}catch(_){}
       try{if(window.fbq)fbq('track','Lead',{content_name:TRACK})}catch(_){}
       f.hidden=true;document.getElementById('g-done').hidden=false;
-    }catch(_){say('Something went wrong. Please try again.');btn.disabled=false;btn.textContent='Get the track';}
+    }catch(_){say('fail');btn.disabled=false;btn.textContent=M[L].btn;}
   });
 }
 </script>
